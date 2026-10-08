@@ -39,7 +39,7 @@
   color: var(--color-primary);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .footer {
     padding: 30px 20px 100px;
     text-align: center;
@@ -47,5 +47,9 @@
   .footer__inner {
     flex-direction: column;
     justify-content: center;
+  }
+  .footer__links {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }

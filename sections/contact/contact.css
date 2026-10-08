@@ -453,7 +453,7 @@
 /* ─── Responsive ─────────────────────────────────────── */
 @media (max-width: 1100px) {
   .contact {
-    padding: 90px 40px 90px 100px;
+    padding: 90px 40px 100px 100px;
   }
   .contact__hub {
     grid-template-columns: 1fr;
@@ -461,9 +461,15 @@
   }
 }
 
+@media (max-width: 992px) {
+  .contact {
+    padding: 80px 28px 140px;
+  }
+}
+
 @media (max-width: 768px) {
   .contact {
-    padding: 80px 20px 140px;
+    padding: 70px 20px 140px;
   }
   .contact__form-card {
     padding: 26px 20px;
@@ -472,7 +478,53 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .contact__social-strip {
-    flex-direction: column;
+}
+
+@media (max-width: 480px) {
+  .contact {
+    padding: 60px 14px 130px;
+  }
+  .contact__header {
+    margin-bottom: 32px;
+  }
+  .contact__status-card {
+    padding: 18px 16px;
+  }
+  .contact__status-badge {
+    white-space: normal;
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+  .channel-card {
+    padding: 14px 14px;
+    gap: 12px;
+  }
+  .channel-card__icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+  .contact__form-card {
+    padding: 20px 14px;
+  }
+  .inquiry-pills {
+    gap: 6px;
+  }
+  .inquiry-pill {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+  .form-input-wrap input {
+    padding: 11px 14px 11px 38px;
+    font-size: 0.88rem;
+  }
+  .form-input-icon {
+    left: 11px;
+    width: 16px;
+    height: 16px;
+  }
+  .contact__submit-btn {
+    padding: 12px 18px;
+    font-size: 0.9rem;
   }
 }

@@ -505,3 +505,22 @@ a {
   border: 1px solid rgba(239, 68, 68, 0.5);
   color: #ffffff;
 }
+
+/* ==========================================================
+   12) GLOBAL RESPONSIVE REFINEMENTS
+   ========================================================== */
+@media (max-width: 992px) {
+  section[id] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    padding-bottom: 120px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  section[id] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-bottom: 110px !important;
+  }
+}

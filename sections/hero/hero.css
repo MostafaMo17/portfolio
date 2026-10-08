@@ -365,7 +365,10 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 992px) {
+  .hero {
+    padding: 90px 24px 70px;
+  }
   .hero__inner {
     flex-direction: column-reverse;
     text-align: center;
