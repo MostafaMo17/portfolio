@@ -54,6 +54,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -523,4 +525,23 @@ a {
     padding-right: 16px !important;
     padding-bottom: 110px !important;
   }
+}
+/* Shared pill tag (Experience, Projects, Certifications).
+   Restored: its styles were removed with the old skills section. */
+.sk-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  color: var(--color-gray);
+  transition: border-color var(--transition-soft), color var(--transition-soft), background var(--transition-soft);
+}
+
+.sk-tag:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  background: rgba(59, 130, 246, 0.08);
 }
