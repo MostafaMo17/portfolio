@@ -92,6 +92,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  // Watch a thin line at 35% of the viewport height: whichever section crosses it
+  // is active. A ratio threshold fails for sections taller than the screen (mobile).
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -100,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.25, rootMargin: '-10% 0px -30% 0px' }
+    { threshold: 0, rootMargin: '-35% 0px -64% 0px' }
   );
 
   sections.forEach((section) => sectionObserver.observe(section));
@@ -414,10 +416,10 @@ document.addEventListener('DOMContentLoaded', () => {
     recForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = document.getElementById('recSubmitBtn');
-      const originalText = submitBtn ? submitBtn.innerHTML : 'Publish';
+      const originalText = submitBtn ? submitBtn.innerHTML : 'Send';
 
       if (submitBtn) {
-        submitBtn.innerHTML = '<span>Publishing...</span>';
+        submitBtn.innerHTML = '<span>Sending...</span>';
         submitBtn.disabled = true;
       }
 
@@ -458,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (_) {}
 
       // 4. UI Toast
-      showToast(`Thank you, ${recData.name}! Your endorsement has been published ✨`, 'success');
+      showToast(`Thank you, ${recData.name}! Your recommendation was sent to Mustafa ✨`, 'success');
 
       recForm.reset();
       if (ratingInput) ratingInput.value = '5';
