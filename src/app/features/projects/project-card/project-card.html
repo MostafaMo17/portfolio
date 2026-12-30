@@ -1,0 +1,72 @@
+<div class="project-card__frame">
+  <div class="project-card__bar">
+    <span class="project-card__dot"></span>
+    <span class="project-card__dot"></span>
+    <span class="project-card__dot"></span>
+    <span class="project-card__url">{{ project().addressBar }}</span>
+  </div>
+
+  <div class="project-card__preview">
+    @let preview = project().preview;
+    @if (preview.type === 'live') {
+      <iframe [src]="embedUrl()" [title]="preview.title" loading="lazy"></iframe>
+      <div class="project-card__preview-overlay">
+        <span class="project-card__live-tag">
+          <span class="project-card__live-dot"></span>
+          Live Preview
+        </span>
+      </div>
+    } @else {
+      <a [href]="preview.src" target="_blank" rel="noopener" [attr.aria-label]="preview.linkLabel">
+        <img
+          loading="lazy"
+          [src]="preview.src"
+          [alt]="preview.alt"
+          [width]="preview.width"
+          [height]="preview.height"
+          [style.object-fit]="preview.fit"
+          [style.object-position]="preview.position"
+          [style.background]="preview.background"
+        />
+        <div class="project-card__preview-overlay">
+          <span class="project-card__live-tag">{{ preview.caption }}</span>
+        </div>
+      </a>
+    }
+  </div>
+</div>
+
+<div class="project-card__body">
+  <div class="project-card__top">
+    <span class="project-card__category">{{ project().category }}</span>
+    <span class="project-card__badge">{{ project().badge }}</span>
+  </div>
+  <h3 class="project-card__title">{{ project().title }}</h3>
+  <p class="project-card__desc">{{ project().description }}</p>
+
+  <ul class="project-card__highlights">
+    @for (highlight of project().highlights; track highlight) {
+      <li>{{ highlight }}</li>
+    }
+  </ul>
+
+  <app-tag-list class="project-card__tech" [tags]="project().tech" />
+
+  <div class="project-card__actions">
+    @if (project().liveUrl; as url) {
+      <a [href]="url" target="_blank" rel="noopener" class="btn btn-primary project-card__btn">
+        <span>Live Demo</span>
+        <app-icon name="arrowUpRight" />
+      </a>
+    }
+    <a
+      [href]="project().sourceUrl"
+      target="_blank"
+      rel="noopener"
+      class="btn btn-secondary project-card__btn"
+    >
+      <span>Source Code</span>
+      <app-icon name="github" />
+    </a>
+  </div>
+</div>

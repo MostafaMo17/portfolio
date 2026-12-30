@@ -1,0 +1,68 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition:
+    transform var(--transition-soft),
+    box-shadow var(--transition-soft),
+    background var(--transition-soft);
+
+  app-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity 0.5s,
+      transform 0.5s;
+  }
+
+  &:hover::after {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-text);
+  box-shadow: var(--glow-blue);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.55);
+  }
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--color-border);
+  color: var(--color-text);
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    box-shadow: var(--glow-blue);
+  }
+}
+
+.btn:active {
+  transform: scale(0.97);
+}

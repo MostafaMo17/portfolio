@@ -1,0 +1,25 @@
+@let item = testimonial();
+
+<app-icon name="quote" class="testi-card__watermark" />
+
+<div class="testi-card__top">
+  <div class="testi-card__stars" role="img" [attr.aria-label]="item.rating + ' stars'">
+    {{ stars() }}
+  </div>
+  <span [class]="'testi-card__tag testi-card__tag--' + item.tagTone">{{ item.tag }}</span>
+</div>
+
+<p class="testi-card__quote">"{{ item.quote }}"</p>
+
+<div class="testi-card__author">
+  <div [class]="'testi-card__avatar testi-card__avatar--' + item.avatarTone">
+    <span>{{ item.initials }}</span>
+  </div>
+  <div class="testi-card__info">
+    <div class="testi-card__name-row">
+      <h4 class="testi-card__name">{{ item.name }}</h4>
+      <span class="testi-card__verified">✓ {{ item.isNew ? 'New' : 'Verified' }}</span>
+    </div>
+    <span class="testi-card__role">{{ item.role }}</span>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+.modal {
+  width: calc(100% - 40px);
+  max-height: 90vh;
+  margin: auto;
+  overflow-y: auto;
+  color: inherit;
+  background: #0d1322;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    0 0 45px rgba(59, 130, 246, 0.25);
+  opacity: 0;
+  transform: scale(0.94) translateY(15px);
+  transition:
+    opacity 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+
+  &::backdrop {
+    background: rgba(5, 8, 22, 0.85);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    transition:
+      opacity 0.3s ease,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+
+  &[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+  }
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: scale(0.94) translateY(15px);
+  }
+
+  .modal[open]::backdrop {
+    opacity: 0;
+  }
+}

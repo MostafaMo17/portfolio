@@ -1,0 +1,66 @@
+<section id="testimonials" class="section">
+  <div class="section__inner">
+    <div class="testimonials__header" appReveal>
+      <app-section-header
+        align="start"
+        eyebrow="Peer Endorsements & Recommendations"
+        heading="Collaborator Feedback"
+        description="Honest feedback from project partners, tech teammates, and developers who collaborated with me on real-world projects."
+      />
+      <div class="testimonials__header-action">
+        <button type="button" class="btn btn-primary" (click)="dialogOpen.set(true)">
+          <app-icon name="plus" />
+          <span>Add Recommendation</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="testimonials__metrics glass" appReveal>
+      <div class="testi-metric">
+        <span class="testi-metric__stars">★★★★★</span>
+        <div class="testi-metric__info">
+          <strong>5.0 / 5.0 Rating</strong>
+          <span>Peer Collaboration Score</span>
+        </div>
+      </div>
+      <div class="testi-metric__sep"></div>
+      <div class="testi-metric">
+        <div class="testi-metric__badge">100%</div>
+        <div class="testi-metric__info">
+          <strong>High Recommendation</strong>
+          <span>Would Partner Again</span>
+        </div>
+      </div>
+      <div class="testi-metric__sep"></div>
+      <div class="testi-metric">
+        <div class="testi-metric__icon-box">🤝</div>
+        <div class="testi-metric__info">
+          <strong>Cross-Functional</strong>
+          <span>Hackathons &amp; Enterprise Teams</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials__grid" #grid>
+      @for (testimonial of testimonials(); track testimonial) {
+        <app-testimonial-card [testimonial]="testimonial" [appReveal]="$index" />
+      }
+    </div>
+
+    <div class="testimonials__invite glass" appReveal>
+      <div class="testi-invite__text">
+        <strong>Have we worked together on a project, team, or challenge?</strong>
+        <span
+          >Your endorsement helps future partners know what it is like collaborating with
+          Mustafa.</span
+        >
+      </div>
+      <button type="button" class="btn btn-secondary" (click)="dialogOpen.set(true)">
+        <span>Leave an Endorsement</span>
+        <app-icon name="arrowRight" />
+      </button>
+    </div>
+  </div>
+
+  <app-recommend-dialog [(open)]="dialogOpen" (added)="scrollToNewest()" />
+</section>

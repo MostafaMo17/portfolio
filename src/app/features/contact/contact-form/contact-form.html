@@ -1,0 +1,69 @@
+<div class="form-header">
+  <h3 class="form-title">Send a Direct Message</h3>
+  <p class="form-sub">Fill out the brief details below and I'll get back to you promptly.</p>
+</div>
+
+<form (submit)="send($event)">
+  <span class="inquiry-pills-label" id="inquiry-label">What are you looking for?</span>
+  <div class="inquiry-pills" role="group" aria-labelledby="inquiry-label">
+    @for (type of inquiryTypes; track type.value) {
+      <button
+        type="button"
+        class="inquiry-pill"
+        [class.is-active]="inquiryType() === type.value"
+        [attr.aria-pressed]="inquiryType() === type.value"
+        (click)="inquiryType.set(type.value)"
+      >
+        {{ type.label }}
+      </button>
+    }
+  </div>
+
+  <div class="form-row">
+    <div class="form-field">
+      <label for="contact-name">Your Name</label>
+      <div class="form-input-wrap">
+        <app-icon name="userRound" class="form-input-icon" />
+        <input
+          id="contact-name"
+          type="text"
+          autocomplete="name"
+          placeholder="Mustafa..."
+          [formField]="form.name"
+        />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="contact-email">Email Address</label>
+      <div class="form-input-wrap">
+        <app-icon name="mail" class="form-input-icon" />
+        <input
+          id="contact-email"
+          type="email"
+          autocomplete="email"
+          placeholder="name@company.com"
+          [formField]="form.email"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="contact-message">Project or Role Details</label>
+    <textarea
+      id="contact-message"
+      placeholder="Describe the opportunity, project scope, timeline, or requirements..."
+      [formField]="form.message"
+    ></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary form-submit" [disabled]="form().submitting()">
+    @if (form().submitting()) {
+      <span>Sending Message...</span>
+    } @else {
+      <span>Send Message</span>
+      <app-icon name="send" />
+    }
+  </button>
+</form>

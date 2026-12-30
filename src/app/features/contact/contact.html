@@ -1,0 +1,58 @@
+<section id="contact" class="section">
+  <div class="contact__ring" aria-hidden="true"></div>
+  <div class="section__inner">
+    <app-section-header
+      class="contact__header"
+      appReveal
+      eyebrow="Let's Connect"
+      heading="Get in"
+      highlight="Touch"
+      description="Whether you have an open Full-Stack role, need a high-performance web application built, or want to collaborate — let's make it happen."
+    />
+
+    <div class="contact__hub">
+      <div class="contact__channels" appReveal revealFrom="left">
+        <div class="contact__status-card glass">
+          <div class="contact__status-header">
+            <span class="status-pulse"></span>
+            <h3 class="contact__status-title">Available for New Opportunities</h3>
+          </div>
+          <p class="contact__status-text">
+            Open to Full-Time Engineering roles, high-impact Freelance contracts, and tech
+            collaborations.
+          </p>
+          <span class="contact__status-badge">
+            <app-icon name="bolt" />
+            <span>Fast Response: Typically within 2–12 hours</span>
+          </span>
+        </div>
+
+        <a [href]="whatsappUrl" target="_blank" rel="noopener" class="channel-card glass">
+          <div class="channel-card__icon channel-card__icon--whatsapp">
+            <app-icon name="whatsapp" />
+          </div>
+          <div class="channel-card__content">
+            <span class="channel-card__label">WhatsApp &amp; Call</span>
+            <span class="channel-card__value">{{ profile.phone }}</span>
+          </div>
+          <span class="channel-card__btn channel-card__btn--wa">
+            <span>Chat</span>
+            <app-icon name="arrowRight" />
+          </span>
+        </a>
+
+        <div class="channel-card glass">
+          <div class="channel-card__icon channel-card__icon--purple">
+            <app-icon name="mapPin" />
+          </div>
+          <div class="channel-card__content">
+            <span class="channel-card__label">Location &amp; Work Mode</span>
+            <span class="channel-card__value">Cairo, Egypt &bull; Remote Worldwide</span>
+          </div>
+        </div>
+      </div>
+
+      <app-contact-form [appReveal]="1" revealFrom="right" />
+    </div>
+  </div>
+</section>

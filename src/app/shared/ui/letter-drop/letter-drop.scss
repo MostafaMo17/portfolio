@@ -1,0 +1,34 @@
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  animation: letter-drop 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--order) * 45ms) backwards;
+  transition:
+    translate 0.35s cubic-bezier(0.2, 1.6, 0.4, 1),
+    color 0.2s;
+}
+
+// Coloured letter by letter: a gradient clipped to the text would skip letters that are moving.
+:host(.is-gradient) .letter {
+  color: color-mix(
+    in srgb,
+    var(--color-secondary) calc(var(--index) / var(--letters) * 100%),
+    var(--color-primary)
+  );
+}
+
+.letter:hover,
+:host(.is-gradient) .letter:hover {
+  translate: 0 -10%;
+  color: #93c5fd;
+}
+
+@keyframes letter-drop {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotate(10deg);
+  }
+}

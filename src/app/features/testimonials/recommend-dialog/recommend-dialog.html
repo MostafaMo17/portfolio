@@ -1,0 +1,89 @@
+<app-modal [(open)]="open" labelledBy="recommend-title">
+  <div class="recommend">
+    <div class="recommend__header">
+      <div>
+        <span class="recommend__eyebrow">Peer Endorsement</span>
+        <h3 class="recommend__title" id="recommend-title">Add a Recommendation for Mustafa</h3>
+        <p class="recommend__sub">
+          Share your honest experience working with Mustafa on web projects or technical tasks.
+        </p>
+      </div>
+      <button type="button" class="recommend__close" aria-label="Close" (click)="open.set(false)">
+        &times;
+      </button>
+    </div>
+
+    <form class="recommend__form" (submit)="send($event)">
+      <div class="recommend__form-grid">
+        <div class="recommend__field">
+          <label for="rec-name" class="recommend__label">
+            Your Full Name <span class="req">*</span>
+          </label>
+          <input
+            id="rec-name"
+            type="text"
+            class="recommend__input"
+            placeholder="e.g. John Doe"
+            autofocus
+            [formField]="form.name"
+          />
+        </div>
+
+        <div class="recommend__field">
+          <label for="rec-role" class="recommend__label">
+            Your Role / Company <span class="req">*</span>
+          </label>
+          <input
+            id="rec-role"
+            type="text"
+            class="recommend__input"
+            placeholder="e.g. Tech Lead / Hackathon Partner"
+            [formField]="form.role"
+          />
+        </div>
+      </div>
+
+      <div class="recommend__form-grid">
+        <div class="recommend__field">
+          <label for="rec-relationship" class="recommend__label">
+            Collaboration Context <span class="req">*</span>
+          </label>
+          <select
+            id="rec-relationship"
+            class="recommend__input recommend__select"
+            [formField]="form.relationship"
+          >
+            @for (relationship of relationships; track relationship) {
+              <option [value]="relationship">{{ relationship }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="recommend__field">
+          <span class="recommend__label">Rating <span class="req">*</span></span>
+          <app-star-rating [formField]="form.rating" />
+        </div>
+      </div>
+
+      <div class="recommend__field">
+        <label for="rec-feedback" class="recommend__label">
+          Your Recommendation / Feedback <span class="req">*</span>
+        </label>
+        <textarea
+          id="rec-feedback"
+          class="recommend__input recommend__textarea"
+          rows="4"
+          placeholder="How did Mustafa contribute? (e.g. Angular development speed, clean .NET code, problem solving, reliability...)"
+          [formField]="form.feedback"
+        ></textarea>
+      </div>
+
+      <div class="recommend__footer">
+        <button type="button" class="btn btn-secondary" (click)="open.set(false)">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="form().submitting()">
+          Send Recommendation ✨
+        </button>
+      </div>
+    </form>
+  </div>
+</app-modal>

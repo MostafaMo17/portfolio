@@ -1,0 +1,71 @@
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.beam {
+  position: absolute;
+  width: 420px;
+  height: 900px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.28;
+  animation: beamPulse 8s ease-in-out infinite;
+}
+
+.beam--blue {
+  background: var(--color-primary);
+  top: -250px;
+  left: -120px;
+}
+
+.beam--purple {
+  background: var(--color-secondary);
+  top: 10%;
+  right: -180px;
+  animation-delay: 2.5s;
+}
+
+.beam--blue-2 {
+  background: var(--color-primary);
+  bottom: -300px;
+  left: 30%;
+  opacity: 0.16;
+  animation-delay: 4.5s;
+}
+
+@keyframes beamPulse {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.32;
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-text);
+  opacity: 0.35;
+  animation: floatParticle 6s ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-30px);
+    opacity: 0.5;
+  }
+}

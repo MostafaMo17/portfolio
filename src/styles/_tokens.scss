@@ -1,0 +1,23 @@
+:root {
+  --color-bg: #050816;
+  --color-card: #111827;
+  --color-primary: #3b82f6;
+  --color-secondary: #6d28d9;
+  --color-border: #1f2937;
+  --color-text: #f8fafc;
+  --color-gray: #94a3b8;
+
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --glow-blue: 0 0 30px rgba(59, 130, 246, 0.35);
+  --glow-purple: 0 0 30px rgba(109, 40, 217, 0.35);
+
+  --transition-soft: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}

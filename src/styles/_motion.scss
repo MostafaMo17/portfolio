@@ -1,0 +1,51 @@
+// Motion shared by more than one component. Movement that belongs to a single component is
+// declared next to it.
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+// Driven by the appReveal directive. It is a one-off animation rather than a transition, so it
+// never competes with the hover transforms of the element it sits on.
+.reveal {
+  --reveal-from: translateY(28px);
+  opacity: 0;
+
+  &.is-revealed {
+    opacity: 1;
+    animation: reveal 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s) backwards;
+  }
+}
+
+.reveal--left {
+  --reveal-from: perspective(1200px) translateX(-50px) rotateY(18deg);
+}
+
+.reveal--right {
+  --reveal-from: perspective(1200px) translateX(50px) rotateY(-18deg);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

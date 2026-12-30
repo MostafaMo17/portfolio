@@ -1,0 +1,291 @@
+.section {
+  --section-width: 1140px;
+  --header-width: 680px;
+  --header-gap: 50px;
+  isolation: isolate;
+  overflow: clip;
+
+  @media (max-width: 1100px) {
+    --section-top: 90px;
+    padding-bottom: 100px;
+  }
+
+  @media (max-width: 992px) {
+    --section-top: 80px;
+    padding-bottom: 120px;
+  }
+
+  @media (max-width: 768px) {
+    --section-top: 70px;
+  }
+
+  @media (max-width: 480px) {
+    --section-top: 60px;
+    --header-gap: 32px;
+    padding-bottom: 110px;
+  }
+}
+
+// A dashed circle with a planet on it, turning slowly behind the form.
+.contact__ring {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -8vw;
+  width: min(46vw, 620px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border: 2px dashed rgba(96, 165, 250, 0.45);
+  border-radius: 50%;
+  animation: spin 36s linear infinite;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109, 40, 217, 0.4), rgba(59, 130, 246, 0.12));
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: calc(50% - 11px);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #60a5fa;
+    box-shadow: 0 0 18px #60a5fa;
+  }
+
+  @media (max-width: 992px) {
+    width: 78vw;
+    opacity: 0.45;
+  }
+}
+
+.contact__hub {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: stretch;
+}
+.contact__channels {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.contact__status-card {
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact__status-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.status-pulse {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 12px #4ade80;
+  flex-shrink: 0;
+}
+
+.status-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #4ade80;
+  animation: pulseRadar 2s ease-out infinite;
+}
+
+@keyframes pulseRadar {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.contact__status-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.contact__status-text {
+  font-size: 0.85rem;
+  color: var(--color-gray);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.contact__status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.channel-card {
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition:
+    transform var(--transition-soft),
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft);
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+
+.channel-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--glow-blue);
+}
+
+.channel-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--color-primary);
+  flex-shrink: 0;
+  transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.channel-card__icon--whatsapp {
+  background: rgba(37, 211, 102, 0.14);
+  color: #25d366;
+}
+
+.channel-card__icon--purple {
+  background: rgba(168, 85, 247, 0.14);
+  color: #c084fc;
+}
+
+.channel-card app-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.channel-card:hover .channel-card__icon {
+  transform: rotate(-8deg) scale(1.14);
+}
+
+.channel-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.channel-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+  margin-bottom: 3px;
+  display: block;
+}
+
+.channel-card__value {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.channel-card__btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition:
+    background var(--transition-soft),
+    border-color var(--transition-soft),
+    color var(--transition-soft);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.channel-card__btn app-icon,
+.contact__status-badge app-icon {
+  width: 13px;
+  height: 13px;
+}
+
+.channel-card__btn:hover {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.channel-card__btn--wa:hover {
+  background: rgba(37, 211, 102, 0.2);
+  border-color: #25d366;
+  color: #25d366;
+}
+@media (max-width: 1100px) {
+  .contact__hub {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact__status-card {
+    padding: 18px 16px;
+  }
+  .contact__status-badge {
+    white-space: normal;
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+  .channel-card {
+    padding: 14px 14px;
+    gap: 12px;
+  }
+  .channel-card__icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+}

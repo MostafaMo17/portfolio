@@ -1,5 +1,5 @@
 # Ignore sensitive files
-images/github-recovery-codes.txt
+github-recovery-codes.txt
 
 # VS Code directory
 .vscode/
@@ -9,3 +9,11 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Dependencies and build output
+/node_modules
+/dist
+/out-tsc
+/.angular/cache
+/coverage
+npm-debug.log

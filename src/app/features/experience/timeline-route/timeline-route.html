@@ -1,0 +1,45 @@
+@if (route(); as route) {
+  <svg>
+    <defs>
+      <linearGradient
+        id="timeline-tail"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        x2="0"
+        [attr.y1]="head().y - tailLength"
+        [attr.y2]="head().y"
+      >
+        <stop offset="0" stop-color="#60a5fa" stop-opacity="0" />
+        <stop offset="1" stop-color="#60a5fa" />
+      </linearGradient>
+      <linearGradient
+        id="timeline-travelled-colour"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        x2="0"
+        [attr.y1]="route.start"
+        [attr.y2]="route.end"
+      >
+        <stop offset="0" stop-color="#3b82f6" />
+        <stop offset="1" stop-color="#8b5cf6" />
+      </linearGradient>
+      <clipPath id="timeline-travelled-part">
+        <rect x="0" y="0" width="100%" [attr.height]="head().y" />
+      </clipPath>
+    </defs>
+
+    <path class="track" [attr.d]="route.path" />
+    <g clip-path="url(#timeline-travelled-part)">
+      <path class="travelled" stroke="url(#timeline-travelled-colour)" [attr.d]="route.path" />
+      @if (!still()) {
+        <path class="tail" stroke="url(#timeline-tail)" [attr.d]="route.path" />
+      }
+    </g>
+    @if (!still()) {
+      <g [attr.transform]="'translate(' + head().x + ' ' + head().y + ')'">
+        <circle class="halo" r="17" />
+        <circle class="core" r="10" />
+      </g>
+    }
+  </svg>
+}

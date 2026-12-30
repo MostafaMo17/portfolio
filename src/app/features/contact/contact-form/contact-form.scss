@@ -1,0 +1,201 @@
+:host {
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.5),
+    var(--glow-blue);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-header {
+  margin-bottom: 24px;
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.form-sub {
+  font-size: 0.86rem;
+  color: var(--color-gray);
+}
+.inquiry-pills-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.inquiry-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.inquiry-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  color: var(--color-gray);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-soft);
+  user-select: none;
+}
+
+.inquiry-pill:hover {
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.4);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.inquiry-pill.is-active {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: var(--glow-purple);
+  transform: scale(1.03);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.form-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input-icon {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: rgba(148, 163, 184, 0.6);
+  pointer-events: none;
+  transition: color var(--transition-soft);
+}
+
+.form-input-wrap input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  transition:
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft),
+    background var(--transition-soft);
+}
+
+.form-field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  min-height: 130px;
+  resize: vertical;
+  transition:
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft),
+    background var(--transition-soft);
+}
+
+.form-input-wrap input::placeholder,
+.form-field textarea::placeholder {
+  color: rgba(148, 163, 184, 0.45);
+}
+
+.form-input-wrap input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.25),
+    var(--glow-blue);
+  background: rgba(59, 130, 246, 0.04);
+}
+
+.form-input-wrap:focus-within .form-input-icon {
+  color: var(--color-primary);
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.form-submit app-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition-soft);
+}
+
+.form-submit:hover app-icon {
+  transform: translateX(4px) translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  :host {
+    padding: 26px 20px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    padding: 20px 14px;
+  }
+  .inquiry-pills {
+    gap: 6px;
+  }
+  .inquiry-pill {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+  }
+  .form-input-wrap input {
+    padding: 11px 14px 11px 38px;
+    font-size: 0.88rem;
+  }
+  .form-input-icon {
+    left: 11px;
+    width: 16px;
+    height: 16px;
+  }
+}

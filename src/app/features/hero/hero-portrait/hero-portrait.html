@@ -1,0 +1,29 @@
+<div class="glow"></div>
+<div class="dashed-ring"></div>
+
+<ul class="orbit" aria-hidden="true">
+  @for (tag of orbit; track tag.label) {
+    <li class="orbit__spoke" [style.--angle]="tag.angle">
+      <span class="orbit__tag">{{ tag.label }}</span>
+    </li>
+  }
+</ul>
+
+<div class="photo glass">
+  <img [ngSrc]="profile.photo" [alt]="profile.photoAlt" width="1024" height="1024" priority />
+</div>
+
+<div class="badge badge--top glass">
+  <span class="badge__icon">⚡</span>
+  <div class="badge__info">
+    <span class="badge__title">Full-Stack Dev</span>
+    <span class="badge__sub">Angular &bull; .NET</span>
+  </div>
+</div>
+<div class="badge badge--bottom glass">
+  <span class="badge__icon badge__icon--gold">🏅</span>
+  <div class="badge__info">
+    <span class="badge__title">ICPC 2026</span>
+    <span class="badge__sub">Honorable Mention</span>
+  </div>
+</div>
