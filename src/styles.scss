@@ -1,0 +1,7 @@
+// Global styles only. Anything that belongs to one component lives next to that component.
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/layout';
+@use 'styles/buttons';
+@use 'styles/utilities';
+@use 'styles/motion';

@@ -1,0 +1,19 @@
+<app-modal [(open)]="open" labelledBy="certificate-preview-title" [width]="860">
+  @if (certificate(); as item) {
+    <div class="preview__header">
+      <h3 class="preview__title" id="certificate-preview-title">{{ item.title }}</h3>
+      <button type="button" class="preview__close" aria-label="Close" (click)="open.set(false)">
+        <app-icon name="close" [strokeWidth]="2.5" />
+      </button>
+    </div>
+    <div class="preview__image-wrap">
+      <img [src]="item.image" [alt]="item.alt" />
+    </div>
+    <div class="preview__footer">
+      <a [href]="item.pdf" target="_blank" rel="noopener" class="btn btn-primary preview__download">
+        <app-icon name="downloadTray" />
+        <span>Download Official PDF</span>
+      </a>
+    </div>
+  }
+</app-modal>

@@ -1,0 +1,82 @@
+<section id="skills" class="section">
+  <div class="section__inner">
+    <app-section-header
+      class="skills__header"
+      appReveal
+      eyebrow="Tech Stack & Tools"
+      heading="Skills & Technologies"
+      description="A concise overview of the core technologies, frameworks, and engineering tools I use to build scalable web applications."
+    />
+
+    <div class="skills__core-strip glass" appReveal>
+      <span class="skills__core-label">Primary Stack:</span>
+      <div class="skills__core-badges">
+        @for (skill of coreSkills; track skill.name) {
+          <div
+            class="core-chip"
+            [style.--accent]="skill.color"
+            [style.--accent-text]="skill.hoverText"
+          >
+            <app-icon [name]="skill.icon" />
+            <span>{{ skill.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="skills__bento">
+      @for (category of categories; track category.title) {
+        <div
+          class="bento-card glass"
+          [appReveal]="$index % 2"
+          [revealFrom]="$even ? 'left' : 'right'"
+        >
+          <div class="bento-card__head">
+            <div class="bento-card__title-box">
+              <div [class]="'bento-card__icon bento-card__icon--' + category.tone">
+                <app-icon [name]="category.icon" />
+              </div>
+              <div>
+                <h3 class="bento-card__title">{{ category.title }}</h3>
+                <span class="bento-card__sub">{{ category.subtitle }}</span>
+              </div>
+            </div>
+            <span class="bento-card__count">{{ category.skills.length }} Techs</span>
+          </div>
+
+          <div class="bento-card__grid">
+            @for (skill of category.skills; track skill.name) {
+              <div class="tech-item" [style.--accent]="skill.color">
+                <div class="tech-item__logo">
+                  <app-icon [name]="skill.icon" />
+                </div>
+                <div class="tech-item__info">
+                  <strong>{{ skill.name }}</strong>
+                  <span>{{ skill.detail }}</span>
+                </div>
+                <span
+                  class="tech-pill"
+                  [class.tech-pill--core]="skill.emphasis === 'core'"
+                  [class.tech-pill--award]="skill.emphasis === 'award'"
+                >
+                  {{ skill.level }}
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="skills__strip-guarantee glass" appReveal>
+      @for (guarantee of guarantees; track guarantee.title) {
+        <div class="strip-item">
+          <span class="strip-item__icon">{{ guarantee.emoji }}</span>
+          <span class="strip-item__text">
+            <strong>{{ guarantee.title }}</strong> {{ guarantee.detail }}
+          </span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

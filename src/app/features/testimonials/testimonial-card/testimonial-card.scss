@@ -1,0 +1,193 @@
+:host {
+  border-radius: var(--radius-lg);
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--transition-soft),
+    box-shadow var(--transition-soft),
+    border-color var(--transition-soft);
+}
+
+:host(:hover) {
+  transform: translateY(-7px);
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(59, 130, 246, 0.2);
+}
+.testi-card__watermark {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  transition: color var(--transition-soft);
+}
+
+:host(:hover) .testi-card__watermark {
+  color: rgba(59, 130, 246, 0.1);
+}
+
+.testi-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  z-index: 1;
+}
+
+.testi-card__stars {
+  color: #fbbf24;
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.testi-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.testi-card__tag--blue {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.testi-card__tag--purple {
+  background: rgba(147, 51, 234, 0.15);
+  color: #d8b4fe;
+  border: 1px solid rgba(147, 51, 234, 0.3);
+}
+
+.testi-card__tag--cyan {
+  background: rgba(6, 182, 212, 0.15);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.testi-card__tag--green {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.testi-card__quote {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #cbd5e1;
+  font-style: italic;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+}
+
+.testi-card__author {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1;
+}
+
+.testi-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+  flex-shrink: 0;
+}
+
+.testi-card__avatar--purple {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+}
+
+.testi-card__avatar--cyan {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  box-shadow: 0 0 14px rgba(8, 145, 178, 0.35);
+}
+
+.testi-card__avatar--emerald {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+}
+
+.testi-card__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.testi-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.testi-card__name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.testi-card__verified {
+  font-size: 0.65rem;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.testi-card__role {
+  font-size: 0.77rem;
+  color: var(--color-gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:host(.is-new) {
+  animation: cardHighlight 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes cardHighlight {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    border-color: #22c55e;
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    border-color: rgba(34, 197, 94, 0.4);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+}

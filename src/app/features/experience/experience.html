@@ -1,0 +1,36 @@
+<section id="experience" class="section">
+  <div class="section__inner">
+    <app-section-header
+      appReveal
+      eyebrow="Milestones & Journey"
+      heading="Experience & Education"
+      description="Team projects, professional training tracks, competitions and academic foundations in software engineering."
+    />
+
+    <div class="timeline">
+      <app-timeline-route [stops]="stops()" [(reached)]="reached" />
+
+      <ol class="timeline__list">
+        @for (milestone of milestones; track milestone.title) {
+          <li
+            class="timeline__item"
+            [class.is-reached]="$index < reached()"
+            [class.is-ongoing]="milestone.ongoing"
+          >
+            <span class="timeline__stop" #stop></span>
+            <p class="timeline__period">{{ milestone.period }}</p>
+            <div class="timeline__content glass">
+              <span class="timeline__badge" [class.timeline__badge--purple]="milestone.accent">
+                {{ milestone.badge }}
+              </span>
+              <h3 class="timeline__role">{{ milestone.title }}</h3>
+              <p class="timeline__company">{{ milestone.organization }}</p>
+              <p class="timeline__text">{{ milestone.summary }}</p>
+              <app-tag-list [tags]="milestone.tags" />
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

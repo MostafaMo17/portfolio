@@ -1,0 +1,84 @@
+<section id="about" class="section">
+  <div class="about__inner">
+    <div class="about__content" appReveal>
+      <app-section-header eyebrow="Get to know me" heading="About Me" align="start" />
+
+      <div class="about__desc">
+        <p>
+          It started with curiosity — and quickly turned into a journey of building, learning, and
+          solving real problems through code.
+        </p>
+        <p>
+          I’m a <strong>Full-Stack Developer</strong> focused on building modern web applications,
+          with a strong focus on <strong>Angular</strong> for frontend development and
+          <strong>ASP.NET Core / Node.js</strong> for backend solutions.
+        </p>
+        <p>
+          So far, I’ve worked on <strong>5+ projects</strong> across team builds, university work
+          and paid freelance clients, turning ideas into responsive and interactive web experiences
+          using <strong>Angular, TypeScript, JavaScript, Tailwind CSS, and Bootstrap</strong>.
+        </p>
+        <p>
+          On the backend, I build with
+          <strong>C#, ASP.NET Core MVC &amp; Web API, Entity Framework Core and SQL Server</strong>
+          — most recently on <strong>MediCare</strong>, a team-built clinic management system with
+          role-based dashboards — and I built the <strong>Node.js</strong> backend of Rescue IT.
+        </p>
+        <p>
+          I completed the <strong>ITI Full Stack .NET Summer Training</strong>, was accepted into
+          <strong>DEPI Round 5</strong> (Full Stack .NET), and trained at <strong>NTI</strong> and
+          <strong>ITIDA</strong>. I’m studying for a <strong>B.Sc. in Computer Science</strong> at
+          South Valley University (2023 – 2027).
+        </p>
+        <p>
+          Along the way, I earned an
+          <strong>Honorable Mention at the 2026 ICPC ECPC Qualifications</strong>, strengthening my
+          problem-solving and teamwork skills under pressure.
+        </p>
+        <p>
+          I also earned an <strong>AI Literacy certification from MCIT &amp; Microsoft</strong> and
+          built <strong>Rescue IT</strong>, a full-stack food waste reduction platform, as a
+          university field project.
+        </p>
+        <p>
+          During an intensive <strong>IEEE Hackathon</strong>, my team placed in the
+          <strong>top 10</strong> after turning an idea into a complete website in 4 days, and at
+          <strong>South Star (Creativa, MCIT)</strong> we ranked in the top 10 of 60 teams.
+        </p>
+        <p>
+          Languages: <strong>Arabic</strong> (native) and
+          <strong>English</strong> (upper-intermediate).
+        </p>
+      </div>
+
+      <div class="about__highlight glass">
+        @for (highlight of highlights; track highlight) {
+          @if (!$first) {
+            <span class="about__highlight-sep">•</span>
+          }
+          <span class="about__highlight-pill">{{ highlight }}</span>
+        }
+      </div>
+
+      <div class="about__stats">
+        @for (stat of stats; track stat.value) {
+          <div class="stat-card glass">
+            <span class="stat-card__value">{{ stat.value }}</span>
+            <span class="stat-card__label">{{ stat.label[0] }}<br />{{ stat.label[1] }}</span>
+          </div>
+        }
+      </div>
+
+      <a href="#contact" class="btn btn-primary">Let's Talk</a>
+    </div>
+
+    <!-- The reveal sits on a wrapper because the photo already runs its own floating animation. -->
+    <div class="about__visual-wrap" [appReveal]="2" revealFrom="right">
+      <div class="about__visual">
+        <div class="about__visual-card glass">
+          <img [src]="profile.photo" [alt]="profile.photoAlt" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,197 @@
+.section {
+  --header-gap: 56px;
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  list-style: none;
+}
+
+// Narrow screens: the line on the left, everything else beside it.
+// Wide screens: the line in the middle, with the card and its period swapping sides every row.
+.timeline__item {
+  --slide: 44px;
+
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+
+  @media (min-width: 993px) {
+    grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr);
+    column-gap: 0;
+
+    &:nth-child(even) {
+      --slide: -44px;
+    }
+  }
+}
+
+.timeline__stop {
+  grid-area: 1 / 1;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary);
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    scale 0.5s cubic-bezier(0.2, 1.8, 0.4, 1);
+
+  @media (min-width: 993px) {
+    grid-area: 1 / 2;
+    margin-top: 28px;
+  }
+}
+
+.timeline__period {
+  grid-area: 1 / 2;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 24px;
+  color: #60a5fa;
+  transition: color 0.5s;
+
+  @media (min-width: 993px) {
+    grid-area: 1 / 1;
+    margin-top: 18px;
+    font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+    line-height: 1.2;
+    text-align: right;
+    text-wrap: balance;
+
+    .timeline__item:nth-child(even) & {
+      grid-column: 3;
+      text-align: left;
+    }
+  }
+}
+
+// The entrance moves `translate`, the hover moves `transform`, so neither interrupts the other.
+.timeline__content {
+  grid-area: 2 / 2;
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  transition:
+    translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.5s,
+    transform var(--transition-soft),
+    border-color var(--transition-soft),
+    box-shadow var(--transition-soft);
+
+  @media (max-width: 768px) {
+    padding: 22px 18px;
+  }
+
+  @media (min-width: 993px) {
+    grid-area: 1 / 3;
+
+    .timeline__item:nth-child(even) & {
+      grid-column: 1;
+    }
+  }
+}
+
+.timeline__content:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: var(--glow-blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline__item:not(.is-reached) {
+    .timeline__stop {
+      scale: 0.7;
+      background: var(--color-bg);
+      box-shadow: 0 0 0 3px #334155;
+    }
+
+    .timeline__period {
+      color: #475569;
+    }
+
+    .timeline__content {
+      opacity: 0.4;
+      translate: var(--slide) 0;
+    }
+  }
+
+  .timeline__item.is-reached .timeline__stop::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 3px solid #60a5fa;
+    border-radius: 50%;
+    animation: ping 0.9s ease-out both;
+  }
+
+  .timeline__item.is-ongoing.is-reached .timeline__stop::after {
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.timeline__badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.timeline__badge--purple {
+  background: rgba(109, 40, 217, 0.15);
+  border-color: rgba(109, 40, 217, 0.3);
+  color: #a855f7;
+}
+
+.timeline__role {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.timeline__company {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.timeline__text {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--color-gray);
+  margin-bottom: 18px;
+}

@@ -1,0 +1,262 @@
+// The section and the strip under it fill the first screen together.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.section {
+  flex: 1;
+  min-height: 0;
+
+  @media (min-width: 993px) {
+    padding-block: 40px;
+  }
+
+  @media (max-width: 992px) {
+    --section-top: 90px;
+    padding-bottom: 64px;
+  }
+
+  @media (max-width: 768px) {
+    --section-top: 72px;
+  }
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(90px, 9vw, 140px);
+  width: 100%;
+}
+
+.hero__content {
+  max-width: 620px;
+}
+
+// Everything around the title rises in turn. The title has its own entrance, letter by letter.
+.hero__content > :not(.hero__title) {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rise-delay, 0s) backwards;
+}
+
+.hero__role {
+  --rise-delay: 0.1s;
+}
+
+.hero__desc {
+  --rise-delay: 0.18s;
+}
+
+.hero__stack-pills {
+  --rise-delay: 0.26s;
+}
+
+.hero__actions {
+  --rise-delay: 0.34s;
+}
+
+.hero__socials {
+  --rise-delay: 0.42s;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3.9vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.hero__role {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero__role-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.hero__desc {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--color-gray);
+  max-width: 540px;
+  margin-bottom: 22px;
+}
+
+.hero__desc strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.hero__stack-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.hero__stack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition:
+    border-color var(--transition-soft),
+    background var(--transition-soft),
+    transform var(--transition-soft);
+}
+
+.hero__stack-pill:hover {
+  border-color: var(--color-primary);
+  background: rgba(59, 130, 246, 0.08);
+  transform: translateY(-2px);
+}
+
+.hero__stack-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
+}
+
+.hero__stack-dot--purple {
+  background: #a855f7;
+  box-shadow: 0 0 8px #a855f7;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.hero__socials {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-border);
+}
+
+.hero__socials-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gray);
+  margin-bottom: 14px;
+}
+
+.hero__socials-row {
+  display: flex;
+  gap: 14px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: var(--color-gray);
+  transition:
+    color var(--transition-soft),
+    background var(--transition-soft),
+    box-shadow var(--transition-soft),
+    transform var(--transition-soft),
+    border-color var(--transition-soft);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+}
+
+.social-icon app-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.social-icon:hover {
+  color: var(--color-text);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-color: transparent;
+  box-shadow: var(--glow-blue);
+  transform: translateY(-4px);
+}
+
+// Laptop screens: tighten the spacing so the strip still shows without scrolling.
+@media (min-width: 993px) and (max-height: 760px) {
+  .section {
+    padding-block: 24px;
+  }
+  .hero__stack-pills {
+    margin-bottom: 24px;
+  }
+  .hero__socials {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero__inner {
+    flex-direction: column-reverse;
+    gap: 0;
+    text-align: center;
+  }
+  app-hero-portrait {
+    margin-block: 24px 80px;
+
+    @media (max-width: 768px) {
+      margin-bottom: 60px;
+    }
+  }
+  .hero__role {
+    justify-content: center;
+  }
+  .hero__stack-pills {
+    justify-content: center;
+  }
+  .hero__desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero__actions {
+    justify-content: center;
+  }
+  .hero__socials-row {
+    justify-content: center;
+  }
+}
