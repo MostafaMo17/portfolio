@@ -186,12 +186,15 @@
   font-size: 0.9rem;
   color: var(--color-primary);
   font-weight: 500;
-  margin-bottom: 14px;
 }
 
 .timeline__text {
   font-size: 0.92rem;
   line-height: 1.75;
   color: var(--color-gray);
-  margin-bottom: 18px;
+  margin-top: 14px;
+}
+
+.timeline__content app-tag-list {
+  margin-top: 18px;
 }

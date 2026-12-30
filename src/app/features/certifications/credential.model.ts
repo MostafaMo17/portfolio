@@ -10,27 +10,25 @@ export interface Certificate {
 interface CredentialDetails {
   readonly title: string;
   readonly issuer: string;
-  readonly recipient: string;
-  readonly description: string;
   readonly icon: IconName;
-  readonly iconTone: 'blue' | 'purple' | 'red';
+  readonly iconTone: 'blue' | 'purple';
   readonly status: string;
   readonly statusTone: 'green' | 'gold' | 'blue' | 'purple';
-  readonly tags: readonly string[];
 }
 
 /** Backed by a real document that visitors can open. */
 export interface CertificateCredential extends CredentialDetails {
   readonly type: 'certificate';
+  readonly recipient: string;
+  readonly description: string;
+  readonly tags: readonly string[];
   readonly certificate: Certificate;
 }
 
-/** A specialization, described by its strengths and a link to the matching section. */
-export interface TrackCredential extends CredentialDetails {
-  readonly type: 'track';
-  readonly theme: 'angular' | 'dotnet';
-  readonly strengths: readonly { readonly label: string; readonly text: string }[];
-  readonly link: { readonly label: string; readonly sectionId: string };
+/** A course or programme, described by what it covered. */
+export interface TrainingCredential extends CredentialDetails {
+  readonly type: 'training';
+  readonly points: readonly string[];
 }
 
-export type Credential = CertificateCredential | TrackCredential;
+export type Credential = CertificateCredential | TrainingCredential;

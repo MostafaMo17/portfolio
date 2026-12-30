@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Reveal } from '@shared/directives/reveal';
 import { Icon } from '@shared/ui/icon/icon';
 import { SectionHeader } from '@shared/ui/section-header/section-header';
-import { CORE_SKILLS, GUARANTEES, SKILL_CATEGORIES } from './skills.data';
+import { CORE_SKILLS, FACTS, SKILL_CATEGORIES } from './skills.data';
 
 @Component({
   selector: 'app-skills',
@@ -13,5 +13,5 @@ import { CORE_SKILLS, GUARANTEES, SKILL_CATEGORIES } from './skills.data';
 export class Skills {
   protected readonly coreSkills = CORE_SKILLS;
   protected readonly categories = SKILL_CATEGORIES;
-  protected readonly guarantees = GUARANTEES;
+  protected readonly facts = FACTS;
 }

@@ -5,7 +5,7 @@
       appReveal
       eyebrow="Tech Stack & Tools"
       heading="Skills & Technologies"
-      description="A concise overview of the core technologies, frameworks, and engineering tools I use to build scalable web applications."
+      description="The languages, frameworks and tools I use to build web applications."
     />
 
     <div class="skills__core-strip glass" appReveal>
@@ -41,7 +41,7 @@
                 <span class="bento-card__sub">{{ category.subtitle }}</span>
               </div>
             </div>
-            <span class="bento-card__count">{{ category.skills.length }} Techs</span>
+            <span class="bento-card__count">{{ category.skills.length }} Skills</span>
           </div>
 
           <div class="bento-card__grid">
@@ -52,15 +52,10 @@
                 </div>
                 <div class="tech-item__info">
                   <strong>{{ skill.name }}</strong>
-                  <span>{{ skill.detail }}</span>
+                  @if (skill.note; as note) {
+                    <span>{{ note }}</span>
+                  }
                 </div>
-                <span
-                  class="tech-pill"
-                  [class.tech-pill--core]="skill.emphasis === 'core'"
-                  [class.tech-pill--award]="skill.emphasis === 'award'"
-                >
-                  {{ skill.level }}
-                </span>
               </div>
             }
           </div>
@@ -68,12 +63,12 @@
       }
     </div>
 
-    <div class="skills__strip-guarantee glass" appReveal>
-      @for (guarantee of guarantees; track guarantee.title) {
+    <div class="skills__facts glass" appReveal>
+      @for (fact of facts; track fact.title) {
         <div class="strip-item">
-          <span class="strip-item__icon">{{ guarantee.emoji }}</span>
+          <span class="strip-item__icon">{{ fact.emoji }}</span>
           <span class="strip-item__text">
-            <strong>{{ guarantee.title }}</strong> {{ guarantee.detail }}
+            <strong>{{ fact.title }}</strong> {{ fact.detail }}
           </span>
         </div>
       }

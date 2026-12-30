@@ -7,7 +7,7 @@ const WHATSAPP_URL = 'https://wa.me/201126487474';
 export const PROFILE = {
   fullName: 'Mustafa Mohamed Abdallah',
   photo: 'images/profile_mostafa.jpg',
-  photoAlt: 'Mustafa Mohamed Abdallah — Full-Stack Developer',
+  photoAlt: 'Mustafa Mohamed Abdallah — Full-Stack Web Developer',
   phone: '+20 112 648 7474',
   cvUrl: 'images/Mustafa_Mohamed_CV.pdf',
 } as const;

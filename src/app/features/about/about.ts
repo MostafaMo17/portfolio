@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { PROFILE } from '@core/config/profile';
 import { Reveal } from '@shared/directives/reveal';
 import { SectionHeader } from '@shared/ui/section-header/section-header';
-import { HIGHLIGHTS, STATS } from './about.data';
+import { STATS } from './about.data';
 
 @Component({
   selector: 'app-about',
@@ -12,6 +12,5 @@ import { HIGHLIGHTS, STATS } from './about.data';
 })
 export class About {
   protected readonly profile = PROFILE;
-  protected readonly highlights = HIGHLIGHTS;
   protected readonly stats = STATS;
 }

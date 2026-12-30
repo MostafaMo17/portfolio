@@ -1,6 +1,21 @@
+// The whole section is meant to fit on one screen, so its spacing is tighter than the others.
 .section {
-  @media (max-width: 480px) {
-    --section-top: 60px;
+  --section-top: 48px;
+
+  padding-bottom: 48px;
+
+  // Laptops, where the browser's own bars leave little height.
+  @media (max-height: 740px) {
+    --section-top: 28px;
+
+    padding-bottom: 28px;
+  }
+
+  // Room for the navigation bar at the bottom of the screen.
+  @media (max-width: 992px) {
+    --section-top: 36px;
+
+    padding-bottom: 100px;
   }
 }
 
@@ -16,59 +31,37 @@ app-section-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 70px;
+  gap: 64px;
   width: 100%;
 }
 
 .about__content {
-  max-width: 560px;
+  max-width: 600px;
 }
 
-.about__desc {
+.about__story {
   font-size: 0.98rem;
-  line-height: 1.8;
+  line-height: 1.7;
   color: var(--color-gray);
-  margin-bottom: 24px;
+  margin-bottom: 26px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
-.about__desc strong {
+.about__story strong {
   color: var(--color-text);
   font-weight: 600;
-}
-.about__highlight {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border-radius: var(--radius-md);
-  margin-bottom: 30px;
-}
-
-.about__highlight-pill {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #60a5fa;
-  letter-spacing: 0.02em;
-}
-
-.about__highlight-sep {
-  color: rgba(148, 163, 184, 0.4);
-  font-size: 0.75rem;
 }
 .about__stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .stat-card {
-  padding: 20px 14px;
+  padding: 16px 12px;
   border-radius: var(--radius-md);
   text-align: center;
   transition:
@@ -172,28 +165,52 @@ app-section-header {
   }
 }
 
+// The photo already fills the first screen here, so it shrinks to a small one beside the heading.
 @media (max-width: 992px) {
   .about__inner {
-    flex-direction: column;
-    text-align: center;
+    position: relative;
+    justify-content: center;
   }
-  .about__desc {
-    margin-left: auto;
-    margin-right: auto;
+  .about__content {
+    max-width: 640px;
   }
-  .about__stats {
-    grid-template-columns: repeat(2, 1fr);
+  .about__visual-wrap {
+    position: absolute;
+    top: 0;
+    right: max(0px, (100% - 640px) / 2);
+  }
+  .about__visual {
+    width: 76px;
+    height: 76px;
+  }
+  .about__visual-card {
+    border-radius: 50%;
+  }
+  // Bring the face closer.
+  .about__visual-card img {
+    scale: 2.2;
+    transform-origin: 50% 12%;
   }
 }
 
 @media (max-width: 480px) {
-  .about__visual {
-    width: 270px;
-    height: 310px;
+  .about__story {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    gap: 10px;
+    margin-bottom: 20px;
   }
   .about__stats {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    padding: 10px 8px;
+  }
+  .stat-card__value {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
   }
 }
 

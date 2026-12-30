@@ -14,9 +14,9 @@ import { CREDENTIALS } from './credentials.data';
       <div class="section__inner">
         <app-section-header
           appReveal
-          eyebrow="Verified Credentials & Tracks"
-          heading="Certifications & Honors"
-          description="Official contest honors, certified ministry initiatives, and production software architecture specializations."
+          eyebrow="Learning & Achievements"
+          heading="Training & Certifications"
+          description="Certificates you can open, and the training behind my full-stack work."
         />
 
         <div class="certs__grid">

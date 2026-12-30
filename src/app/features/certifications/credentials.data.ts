@@ -1,18 +1,19 @@
 import { Credential } from './credential.model';
 
+/** The certificates that can be opened, then the training listed on the CV, newest first. */
 export const CREDENTIALS: readonly Credential[] = [
   {
     type: 'certificate',
-    title: '2026 ICPC ECPC Qualifications',
-    issuer: 'ICPC Foundation & South Valley University',
+    title: 'ECPC — Egyptian Collegiate Programming Contest',
+    issuer: 'International Collegiate Programming Contest (ICPC)',
     recipient: 'Mustafa Mohamed',
     description:
-      'Honored in the Egyptian Collegiate Programming Contest (Day 8, August 2026) for algorithmic mastery, dynamic programming, and data structures under rigorous contest conditions.',
+      'Competed with the South Valley University team in the 2026 ICPC ECPC Qualifications, Day 8, on 20 August 2026.',
     icon: 'award',
     iconTone: 'blue',
     status: '🏅 Honorable Mention',
     statusTone: 'gold',
-    tags: ['ICPC Contest', 'Algorithms', 'C++', 'Problem Solving'],
+    tags: ['ICPC', 'ECPC 2026', 'C++', 'Problem Solving'],
     certificate: {
       title: '2026 ICPC ECPC Qualifications — Honorable Mention',
       image: 'images/cert_icpc_ecpc.png',
@@ -22,16 +23,16 @@ export const CREDENTIALS: readonly Credential[] = [
   },
   {
     type: 'certificate',
-    title: 'AI Literacy — Empower Yourself',
-    issuer: 'Ministry of ICT Egypt & Microsoft',
+    title: 'AI Literacy — AI Empower Yourself',
+    issuer: 'Ministry of Communications and IT (MCIT) & Microsoft',
     recipient: 'Mustafa Mohamed Abdalla',
     description:
-      'Official certification authorized by the Advisor to the Minister of ICT and Microsoft Egypt General Manager, covering foundational AI technologies, intelligent tooling, and practical applications.',
+      'Certificate of completion for the AI Literacy course of the AI Empower Yourself programme by MCIT, delivered by Fast Lane in June 2026.',
     icon: 'monitor',
     iconTone: 'purple',
-    status: '✅ Official Certified',
+    status: '✅ Certificate of Completion',
     statusTone: 'green',
-    tags: ['Microsoft', 'MCIT Egypt', 'AI Literacy', 'Fast Lane'],
+    tags: ['MCIT', 'Microsoft', 'AI Literacy', 'Fast Lane'],
     certificate: {
       title: 'AI Literacy — MCIT Egypt & Microsoft',
       image: 'images/cert_mcit_ai.jpg',
@@ -40,67 +41,43 @@ export const CREDENTIALS: readonly Credential[] = [
     },
   },
   {
-    type: 'track',
-    title: 'Enterprise Angular Architecture',
-    issuer: 'Production SPA Engineering',
-    recipient: 'Mustafa Mohamed Abdallah',
-    description:
-      'Designing modular, responsive user interfaces with reusable design tokens, typed services, performant routing, and strict code splitting.',
-    icon: 'layers',
-    iconTone: 'red',
-    status: '⚡ Core Frontend Track',
-    statusTone: 'blue',
-    tags: ['Angular 17+', 'TypeScript', 'RxJS', 'Signals'],
-    theme: 'angular',
-    strengths: [
-      {
-        label: 'Signals & Standalone',
-        text: 'Zero NgModule clutter, modern reactive state.',
-      },
-      {
-        label: 'RxJS Architecture',
-        text: 'Declarative data streams & clean HTTP handling.',
-      },
-      {
-        label: 'Production Tested',
-        text: 'Rescue IT (full-stack) & Karma Wedding Planner (freelance).',
-      },
-    ],
-    link: {
-      label: 'Explore Live Projects',
-      sectionId: 'projects',
-    },
-  },
-  {
-    type: 'track',
-    title: 'ASP.NET Core Web API',
-    issuer: 'Full-Stack Backend Architecture',
-    recipient: 'Mustafa Mohamed Abdallah',
-    description:
-      'Engineering scalable backends with C# and .NET Core, delivering clean database persistence, robust service contracts, and high-throughput endpoints.',
+    type: 'training',
+    title: 'Full Stack .NET Development — ITI Summer Training',
+    issuer: 'Information Technology Institute',
     icon: 'server',
     iconTone: 'purple',
-    status: '🔧 Core Backend Track',
+    status: 'Completed Aug 2026',
+    statusTone: 'green',
+    points: ['C# and ASP.NET Core', 'Entity Framework Core', 'SQL Server'],
+  },
+  {
+    type: 'training',
+    title: 'DEPI Round 5 — Full Stack .NET Web Developer',
+    issuer: 'Digital Egypt Pioneers Initiative (DEPI)',
+    icon: 'layers',
+    iconTone: 'purple',
+    status: 'July 2026',
     statusTone: 'purple',
-    tags: ['.NET Core', 'C#', 'EF Core', 'SQL Server'],
-    theme: 'dotnet',
-    strengths: [
-      {
-        label: 'RESTful Web APIs',
-        text: 'Clean controllers, DTOs & HTTP middleware.',
-      },
-      {
-        label: 'Entity Framework Core',
-        text: 'Code-first migrations & SQL Server models.',
-      },
-      {
-        label: 'Security & Auth',
-        text: 'JWT bearer tokens, role validation & CORS.',
-      },
-    ],
-    link: {
-      label: 'View Backend Capabilities',
-      sectionId: 'services',
-    },
+    points: ['Accepted into the Software Development track', 'Ministry of Communications and IT'],
+  },
+  {
+    type: 'training',
+    title: 'Web Development Training — NTI',
+    issuer: 'National Telecommunication Institute, Qena',
+    icon: 'monitor',
+    iconTone: 'blue',
+    status: 'Jan – Apr 2026',
+    statusTone: 'blue',
+    points: ['Modern web development concepts', 'Hands-on responsive web application builds'],
+  },
+  {
+    type: 'training',
+    title: 'Object-Oriented Programming Training — ITIDA',
+    issuer: 'Information Technology Industry Development Agency, Qena',
+    icon: 'code',
+    iconTone: 'blue',
+    status: 'Oct – Dec 2024',
+    statusTone: 'blue',
+    points: ['Encapsulation, inheritance, polymorphism and abstraction', 'Hands-on projects'],
   },
 ];

@@ -3,36 +3,24 @@ import { ExpertiseArea } from './expertise-area.model';
 export const EXPERTISE_AREAS: readonly ExpertiseArea[] = [
   {
     icon: 'layers',
-    title: 'Frontend Angular Architecture',
+    title: 'Frontend Development',
     description:
-      'Developing enterprise-ready Single Page Applications (SPAs) leveraging Angular standalone components, Signals, RxJS reactive patterns, and strict TypeScript.',
-    points: [
-      'Reactive State Management (Signals & RxJS)',
-      'Component Reusability & Clean Architecture',
-      'Performance & Lazy-loading Optimization',
-    ],
+      'Responsive web interfaces with a foundation in Angular, TypeScript and modern CSS.',
+    points: ['Angular & TypeScript', 'HTML5, CSS3 & JavaScript (ES6+)', 'Bootstrap & Tailwind CSS'],
   },
   {
     icon: 'server',
     accent: true,
-    title: 'Backend & .NET Web APIs',
+    title: 'Backend & Databases',
     description:
-      'Building RESTful APIs with ASP.NET Core and C#, integrating databases with Entity Framework, and designing solid full-stack integrations.',
-    points: [
-      'ASP.NET Core Web API & C#',
-      'Entity Framework & Relational DBs (MySQL/SQL)',
-      'Authentication, JWT & Secure Endpoints',
-    ],
+      'Web applications and REST APIs in C# with ASP.NET Core and Entity Framework Core, and a Node.js backend for Rescue It.',
+    points: ['ASP.NET Core MVC & Web API', 'Entity Framework Core', 'SQL Server & MySQL'],
   },
   {
     icon: 'code',
-    title: 'UI/UX & Modern Web Standards',
+    title: 'Teamwork & Delivery',
     description:
-      'Transforming Figma designs into pixel-perfect, accessible, mobile-first responsive interfaces using Tailwind CSS, modern SCSS, and glassmorphism.',
-    points: [
-      'Mobile-First Responsive Layouts',
-      'Figma to Pixel-Perfect Code',
-      'Agile Collaboration & Git Version Control',
-    ],
+      'Work built and delivered across team projects, training and paid freelance clients, including a client website rated 5/5.',
+    points: ['Agile Development', 'Code Review', 'Team Collaboration with Git & GitHub'],
   },
 ];

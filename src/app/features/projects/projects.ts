@@ -14,7 +14,7 @@ import { PROJECTS } from './projects.data';
           appReveal
           eyebrow="My Work"
           heading="Featured Projects"
-          description="A selection of real, live projects I've built — previews below are the actual sites, running live."
+          description="Team, university and freelance work. Previews marked as live are the actual sites, running right here."
         />
 
         <div class="projects__grid">

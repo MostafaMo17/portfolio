@@ -10,12 +10,10 @@ export interface CoreSkill {
 
 export interface Skill {
   readonly name: string;
-  readonly detail: string;
   readonly icon: IconName;
   /** Brand colour of the logo. */
   readonly color: string;
-  readonly level: string;
-  readonly emphasis?: 'core' | 'award';
+  readonly note?: string;
 }
 
 export interface SkillCategory {
@@ -26,7 +24,7 @@ export interface SkillCategory {
   readonly skills: readonly Skill[];
 }
 
-export interface Guarantee {
+export interface Fact {
   readonly emoji: string;
   readonly title: string;
   readonly detail: string;

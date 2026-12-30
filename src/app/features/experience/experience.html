@@ -4,7 +4,7 @@
       appReveal
       eyebrow="Milestones & Journey"
       heading="Experience & Education"
-      description="Team projects, professional training tracks, competitions and academic foundations in software engineering."
+      description="Projects, training, competitions and education, from the most recent back to the start."
     />
 
     <div class="timeline">
@@ -24,9 +24,15 @@
                 {{ milestone.badge }}
               </span>
               <h3 class="timeline__role">{{ milestone.title }}</h3>
-              <p class="timeline__company">{{ milestone.organization }}</p>
-              <p class="timeline__text">{{ milestone.summary }}</p>
-              <app-tag-list [tags]="milestone.tags" />
+              @if (milestone.organization; as organization) {
+                <p class="timeline__company">{{ organization }}</p>
+              }
+              @if (milestone.summary; as summary) {
+                <p class="timeline__text">{{ summary }}</p>
+              }
+              @if (milestone.tags; as tags) {
+                <app-tag-list [tags]="tags" />
+              }
             </div>
           </li>
         }

@@ -1,72 +1,13 @@
 import { Project } from './project.model';
 
+/** Strongest first. */
 export const PROJECTS: readonly Project[] = [
-  {
-    title: 'Rescue IT',
-    category: 'Food Sustainability',
-    badge: 'University Field Project',
-    description:
-      'A platform that connects surplus food from restaurants and stores with charities and people in need — cutting food waste while making meals accessible at lower prices.',
-    preview: {
-      type: 'live',
-      title: 'Rescue IT live preview',
-    },
-    highlights: [
-      'Real-time listing and filtering of food surplus inventory',
-      'Interactive donor & charity connection workflow',
-      'Full-stack build: frontend plus a Node.js backend',
-    ],
-    tech: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'REST APIs'],
-    liveUrl: 'https://rescueit.vercel.app/',
-    sourceUrl: 'https://github.com/MostafaMo17/Save_Food-Graduation_NTI',
-    addressBar: 'rescueit.vercel.app',
-  },
-  {
-    title: 'Karma Wedding Planner',
-    category: 'Event Planning',
-    badge: 'Freelance Project',
-    description:
-      'A wedding planning platform that helps couples organize every detail of their big day in one seamless place, from vendors to schedules and budget tracking.',
-    preview: {
-      type: 'live',
-      title: 'Karma Wedding Planner live preview',
-    },
-    highlights: [
-      'Vendor catalog and event timeline scheduling',
-      'Modern interactive UI with fluid transitions',
-      'Mobile-first architecture tailored for fast loading',
-    ],
-    tech: ['Angular', 'TypeScript', 'CSS3 / SCSS', 'Bootstrap', 'Responsive'],
-    liveUrl: 'https://wedding-planner-iota-ivory.vercel.app/',
-    sourceUrl: 'https://github.com/MostafaMo17/Wedding_Planner',
-    addressBar: 'wedding-planner-iota-ivory.vercel.app',
-  },
-  {
-    title: 'Fosha | فُسحة Pottery Space',
-    category: 'Creative Arts & Workshop',
-    badge: 'Freelance · Rated 5/5',
-    description:
-      'A calm, experiential pottery workshop and booking platform in Dokki, Cairo — allowing visitors to explore schedules, discover handcrafted pottery arts, and book hands-on workshops.',
-    preview: {
-      type: 'live',
-      title: 'Fosha Pottery Space live preview',
-    },
-    highlights: [
-      'Interactive workshop schedule & seat booking details',
-      'Fluid Arabic RTL typography and responsive aesthetic',
-      'Mobile-first architecture with swift load performance on Vercel',
-    ],
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'RTL Layout', 'Vercel'],
-    liveUrl: 'https://fosha-six.vercel.app/',
-    sourceUrl: 'https://github.com/MostafaMo17/Fosha',
-    addressBar: 'fosha-six.vercel.app',
-  },
   {
     title: 'MediCare — Clinic Management System',
     category: 'Healthcare',
-    badge: 'Team of Six',
+    badge: 'Team Project',
     description:
-      'A full-stack booking app with admin, doctor and patient dashboards and role-based access.',
+      'Clinic management system with role-based authentication and separate admin, doctor and patient dashboards.',
     preview: {
       type: 'image',
       src: 'images/medicare-overview.png',
@@ -80,9 +21,9 @@ export const PROJECTS: readonly Project[] = [
       background: '#f3f4f9',
     },
     highlights: [
-      'Appointment booking and scheduling',
-      'REST API consumed by the MVC front end',
-      'Server-side validation and role-based access',
+      'Built the admin area: dashboard, doctor management and specialization pages in the MVC application',
+      "Wired the admin pages to the team's Web API for doctors, patients and appointments",
+      'Doctor approval and booking flows',
     ],
     tech: [
       'ASP.NET Core Web API',
@@ -96,6 +37,57 @@ export const PROJECTS: readonly Project[] = [
     ],
     sourceUrl: 'https://github.com/MostafaMo17/Grad_DEPI',
     addressBar: 'github.com/MostafaMo17/Grad_DEPI',
+  },
+  {
+    title: 'Rescue It — Food Waste Reduction Platform',
+    category: 'Food Sustainability',
+    badge: 'University Field Project',
+    description:
+      'Platform connecting restaurants with customers and charities so surplus food is sold at a discount or donated.',
+    preview: {
+      type: 'live',
+      title: 'Rescue It live preview',
+    },
+    highlights: [
+      'Full-stack web application',
+      'Designed and implemented both frontend and backend functionality',
+      'Node.js backend',
+    ],
+    tech: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'REST APIs'],
+    liveUrl: 'https://rescueit.vercel.app/',
+    sourceUrl: 'https://github.com/MostafaMo17/Save_Food-Graduation_NTI',
+    addressBar: 'rescueit.vercel.app',
+  },
+  {
+    title: 'Karma Wedding Planner',
+    category: 'Event Planning',
+    badge: 'Freelance Project',
+    description:
+      'Responsive site for browsing wedding designs and sending booking requests, with direct WhatsApp contact.',
+    preview: {
+      type: 'live',
+      title: 'Karma Wedding Planner live preview',
+    },
+    highlights: ['Browse designs', 'Booking requests', 'Direct WhatsApp contact'],
+    tech: ['Angular', 'TypeScript', 'CSS3 / SCSS', 'Bootstrap', 'Responsive'],
+    liveUrl: 'https://wedding-planner-iota-ivory.vercel.app/',
+    sourceUrl: 'https://github.com/MostafaMo17/Wedding_Planner',
+    addressBar: 'wedding-planner-iota-ivory.vercel.app',
+  },
+  {
+    title: '“Fas-ha” Pottery Workshop Website',
+    category: 'Creative Arts & Workshop',
+    badge: 'Freelance · Rated 5/5',
+    description: 'Website for a pottery workshop business (فُسحة), rated 5/5 by the client.',
+    preview: {
+      type: 'live',
+      title: '“Fas-ha” Pottery Workshop live preview',
+    },
+    highlights: ['Paid freelance client', 'Arabic, right-to-left layout', 'Responsive design'],
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'RTL Layout', 'Vercel'],
+    liveUrl: 'https://fosha-six.vercel.app/',
+    sourceUrl: 'https://github.com/MostafaMo17/Fosha',
+    addressBar: 'fosha-six.vercel.app',
   },
   {
     title: 'مفقوداتي — Campus Lost & Found',
@@ -119,7 +111,8 @@ export const PROJECTS: readonly Project[] = [
       'Local storage only, no backend or device sync',
     ],
     tech: ['Flutter', 'Dart', 'Material 3', 'shared_preferences', 'RTL Layout'],
+    liveUrl: 'https://mostafamo17.github.io/Project_Flutter/',
     sourceUrl: 'https://github.com/MostafaMo17/Project_Flutter',
-    addressBar: 'github.com/MostafaMo17/Project_Flutter',
+    addressBar: 'mostafamo17.github.io/Project_Flutter',
   },
 ];

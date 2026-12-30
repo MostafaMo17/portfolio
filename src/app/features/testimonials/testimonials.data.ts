@@ -16,11 +16,11 @@ export const FEATURED_TESTIMONIALS: readonly Testimonial[] = [
     name: 'Omar S.',
     initials: 'OS',
     avatarTone: 'purple',
-    role: 'Project Collaborator (Rescue IT)',
+    role: 'Project Collaborator (Rescue It)',
     quote:
-      'Partnering with Mustafa for 4 months on the Rescue IT project was a great experience. His commitment to reusable components, clean TypeScript, and reactive UI patterns kept the entire codebase robust and easy to scale.',
+      'Partnering with Mustafa for 4 months on the Rescue It project was a great experience. His commitment to reusable components, clean TypeScript, and reactive UI patterns kept the entire codebase robust and easy to scale.',
     rating: 5,
-    tag: 'Rescue IT Project',
+    tag: 'Rescue It Project',
     tagTone: 'purple',
   },
   {

@@ -4,17 +4,9 @@ export interface Stat {
   readonly label: readonly [string, string];
 }
 
-export const HIGHLIGHTS: readonly string[] = [
-  '5+ Projects',
-  'Full-Stack Development',
-  '1 ICPC Achievement',
-  'ITI & DEPI Trained',
-  'Always Building & Learning',
-];
-
 export const STATS: readonly Stat[] = [
-  { value: '5+', label: ['Frontend & Full-Stack', 'Projects'] },
-  { value: 'ICPC', label: ['ECPC 2026', 'Honorable Mention'] },
-  { value: 'MCIT', label: ['Microsoft AI', 'Certified'] },
+  { value: '5+', label: ['Web Projects', 'Built'] },
+  { value: 'ECPC', label: ['Honorable Mention', 'August 2026'] },
+  { value: 'Top 10', label: ['IEEE Hackathon', 'April 2026'] },
   { value: 'ITI', label: ['Full Stack .NET', 'Training'] },
 ];
