@@ -16,6 +16,8 @@
           Live Preview
         </span>
       </div>
+    } @else if (preview.type === 'gallery') {
+      <app-project-gallery [gallery]="preview" />
     } @else {
       <a [href]="preview.src" target="_blank" rel="noopener" [attr.aria-label]="preview.linkLabel">
         <img

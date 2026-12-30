@@ -1,0 +1,75 @@
+:host {
+  display: block;
+  position: relative;
+  height: 100%;
+}
+
+a {
+  display: block;
+  height: 100%;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation: shot-in 0.45s ease-out;
+}
+
+.shots {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 34px 12px 12px;
+  background: linear-gradient(to top, rgba(5, 8, 22, 0.9) 0%, rgba(5, 8, 22, 0) 100%);
+  // Clicks between the buttons still open the picture.
+  pointer-events: none;
+}
+
+.shots__button {
+  pointer-events: auto;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(5, 8, 22, 0.78);
+  color: var(--color-gray);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--transition-soft),
+    background var(--transition-soft),
+    border-color var(--transition-soft);
+}
+
+.shots__button:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+}
+
+.shots__button.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .shots {
+    gap: 5px;
+  }
+
+  .shots__button {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+  }
+}
+
+@keyframes shot-in {
+  from {
+    opacity: 0;
+  }
+}

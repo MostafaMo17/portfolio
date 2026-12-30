@@ -17,6 +17,22 @@ export interface ImagePreview {
   readonly background?: string;
 }
 
+export interface Screenshot {
+  /** Text of the button that shows it. */
+  readonly label: string;
+  readonly src: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface GalleryPreview {
+  readonly type: 'gallery';
+  /** Accessible name of the row of buttons. */
+  readonly title: string;
+  readonly shots: readonly Screenshot[];
+}
+
 interface ProjectDetails {
   readonly title: string;
   readonly category: string;
@@ -33,5 +49,5 @@ interface ProjectDetails {
 export type Project = ProjectDetails &
   (
     | { readonly preview: LivePreview; readonly liveUrl: string }
-    | { readonly preview: ImagePreview; readonly liveUrl?: string }
+    | { readonly preview: ImagePreview | GalleryPreview; readonly liveUrl?: string }
   );

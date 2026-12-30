@@ -9,16 +9,38 @@ export const PROJECTS: readonly Project[] = [
     description:
       'Clinic management system with role-based authentication and separate admin, doctor and patient dashboards.',
     preview: {
-      type: 'image',
-      src: 'images/medicare-overview.png',
-      alt: 'MediCare appointment workflow from doctor search to prescription, API architecture and project roadmap',
-      width: 1920,
-      height: 1080,
-      caption: 'Project Overview',
-      linkLabel: 'Open the full-size MediCare overview in a new tab',
-      fit: 'contain',
-      position: 'center',
-      background: '#f3f4f9',
+      type: 'gallery',
+      title: 'MediCare screenshots',
+      shots: [
+        {
+          label: 'Admin',
+          src: 'images/medicare-admin.webp',
+          alt: 'MediCare admin dashboard with doctor, patient and appointment totals, a chart of appointments per day and doctors waiting for approval',
+          width: 1440,
+          height: 900,
+        },
+        {
+          label: 'Doctor',
+          src: 'images/medicare-doctor.webp',
+          alt: "MediCare doctor dashboard with today's schedule, appointments this week and recent medical records",
+          width: 1440,
+          height: 900,
+        },
+        {
+          label: 'Patient',
+          src: 'images/medicare-patient.webp',
+          alt: 'MediCare patient home with the next visit, upcoming and completed appointments and a button to book a visit',
+          width: 1440,
+          height: 900,
+        },
+        {
+          label: 'Overview',
+          src: 'images/medicare-overview.png',
+          alt: 'MediCare appointment workflow from doctor search to prescription, API architecture and project roadmap',
+          width: 1920,
+          height: 1080,
+        },
+      ],
     },
     highlights: [
       'Built the admin area: dashboard, doctor management and specialization pages in the MVC application',
