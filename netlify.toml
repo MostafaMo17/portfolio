@@ -1,0 +1,7 @@
+# Settings for the copy of the site on Netlify. Vercel reads vercel.json instead.
+[build]
+  command = "npm run build"
+  publish = "dist/portfolio/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
